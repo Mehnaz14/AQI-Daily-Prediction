@@ -1,200 +1,181 @@
-# Daily Air Quality Index (AQI) Prediction
+Daily Air Quality Index (AQI) Prediction
 
-An end-to-end data science and machine learning project exploring daily air quality data from 2019–2023 and forecasting the next day's **Overall AQI Value**.
+An end-to-end Data Science and Machine Learning project analyzing daily air quality data from 2019–2023 and forecasting the next day's Overall AQI Value using Python and Machine Learning.
 
-## Project overview
+Project Overview
 
-This project demonstrates a reproducible workflow for a time-series regression problem:
+This project focuses on analyzing historical air quality trends and developing a machine learning model to predict future AQI values.
 
-1. Load and validate five years of daily AQI observations.
-2. Clean date and numeric fields and check missing values and duplicates.
-3. Explore daily, monthly, and annual AQI patterns.
-4. Engineer calendar, lag, and rolling-window features.
-5. Split the data chronologically into training, validation, and test sets.
-6. Compare a persistence baseline with a HistGradientBoosting regression model.
-7. Evaluate predictions with MAE, RMSE, and R².
-8. Review prediction errors and permutation feature importance.
-9. Export test predictions, evaluation metrics, and the trained model.
+The project follows a complete data science workflow:
 
-> **Important:** This is an educational forecasting project. Predictions are not official AQI measurements, health advice, or a public warning system.
+Load and validate five years of daily AQI observations.
 
-## Repository structure
+Perform data cleaning and preprocessing.
 
-```text
-aqi-daily-prediction/
-├── data/
-│   ├── aqi_daily_2019.csv              # Optional: original yearly input
-│   ├── aqi_daily_2020.csv              # Optional: original yearly input
-│   ├── aqi_daily_2021.csv              # Optional: original yearly input
-│   ├── aqi_daily_2022.csv              # Optional: original yearly input
-│   ├── aqi_daily_2023.csv              # Optional: original yearly input
-│   └── aqidaily_fiveyears.csv          # Combined dataset used by notebook
-├── notebooks/
-│   └── aqi_prediction.ipynb            # Main analysis and modelling notebook
-├── reports/
-│   └── figures/                        # Exported charts (optional)
-├── models/                             # Saved model files (generated)
-├── src/                                # Reusable Python modules (future extension)
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
+Conduct Exploratory Data Analysis (EDA).
 
-The five separate yearly files are optional if you publish the combined CSV. Do not commit both the combined file and yearly files unless you want to document the data-merging step.
+Analyze daily, monthly, and annual AQI trends.
 
-## Dataset
+Perform feature engineering using lag and rolling-window features.
 
-The combined dataset contains **1,826 rows and 11 columns**, covering 2019–2023.
+Split data chronologically into training, validation, and testing sets.
 
-Main fields include:
+Train a HistGradientBoosting regression model.
 
-- `Date`
-- `Overall AQI Value`
-- `Main Pollutant`
-- `Site Name (of Overall AQI)`
-- `Site ID (of Overall AQI)`
-- `Source (of Overall AQI)`
-- `CO`, `Ozone`, `PM10`, `PM25`, `NO2`
+Compare model performance against a persistence baseline.
 
-The notebook uses `Date` and `Overall AQI Value` as the core time-series fields, along with available pollutant readings for feature engineering.
+Evaluate predictions using MAE, RMSE, and R².
 
-### Data source and attribution
+Analyze prediction errors and feature importance.
 
-Before making the repository public, add the original dataset source URL, publisher/agency, access date, and applicable data license or reuse terms here. The `Source (of Overall AQI)` column identifies the record source in the data, but it is not a substitute for a dataset citation or license.
+Export model predictions, evaluation metrics, and the trained model.
 
-## Setup
+Dataset Description
 
-### 1. Clone the repository
+The dataset contains 1,826 rows and 11 columns, covering five years of daily air quality observations (2019–2023).
 
-```bash
-git clone https://github.com/YOUR-USERNAME/aqi-daily-prediction.git
-cd aqi-daily-prediction
-```
+Key Features
 
-### 2. Create and activate a virtual environment (recommended)
+Date
 
-Windows:
+Overall AQI Value
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
+Main Pollutant
 
-macOS/Linux:
+Site Name (of Overall AQI)
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
+Site ID (of Overall AQI)
 
-### 3. Install dependencies
+Source (of Overall AQI)
 
-```bash
-pip install -r requirements.txt
-```
+CO
 
-### 4. Launch Jupyter
+Ozone
 
-```bash
-jupyter notebook
-```
+PM10
 
-Open `notebooks/aqi_prediction.ipynb` and run the cells from top to bottom.
+PM25
 
-## Dataset path
+NO2
 
-The notebook currently uses the Windows path supplied during development:
+The dataset is used to analyze air quality patterns, identify pollutant relationships, and develop a next-day AQI forecasting model.
 
-```python
-csv_path = r"C:\Users\M A H N A Z\Downloads\aqidaily_fiveyears.csv"
-```
+PM10
 
-For a GitHub clone, it is more portable to use a path relative to the repository root. For example, if running the notebook from the project root:
+PM25
 
-```python
-from pathlib import Path
+NO2
 
-csv_path = Path("data/aqidaily_fiveyears.csv")
-```
+The dataset is used to analyze air quality patterns, identify pollutant relationships, and develop a next-day AQI forecasting model.
 
-If running the notebook from inside `notebooks/`, use:
+Data Source
+air-quality-index-daily-values-report
 
-```python
-csv_path = Path("../data/aqidaily_fiveyears.csv")
-```
+Exploratory Data Analysis (EDA)
 
-Update the loading cell to match the location from which you launch Jupyter.
+The exploratory analysis focuses on understanding historical air quality patterns through:
 
-## Modelling approach
+Daily AQI trends.
 
-### Forecasting target
+Monthly average AQI.
 
-The task is to predict the next observation's `Overall AQI Value` using information available at the current observation and earlier dates.
+Annual AQI comparisons.
 
-### Feature engineering
+Pollutant distributions.
 
-The notebook creates:
+Correlation analysis between pollutants and AQI.
 
-- Calendar features such as weekday, month, and day of year.
-- AQI lag features.
-- Rolling mean and standard deviation features.
-- Current-observation pollutant features when those columns are available.
+Feature Engineering
 
-### Validation strategy
+The following features are developed to improve forecasting:
 
-The data is split in chronological order:
+Calendar features (day, month, and day of year).
 
-- First 70%: training
-- Next 15%: validation
-- Final 15%: testing
+Historical AQI lag features.
 
-The test period is held out for final evaluation. The persistence baseline predicts that the next AQI will equal the latest observed AQI.
+Rolling average features.
 
-### Model
+Rolling standard deviation.
 
-The notebook trains a `HistGradientBoostingRegressor` and compares it with the persistence baseline.
+Current-observation pollutant values.
+Machine Learning Approach
 
-### Metrics
+Forecasting Objective
 
-- **MAE:** Mean Absolute Error
-- **RMSE:** Root Mean Squared Error
-- **R²:** Coefficient of Determination
+Predict the next observation's Overall AQI Value using historical AQI information and available pollutant readings.
 
-No performance values are stated here because they should be filled in from the notebook's actual run.
+Model Used
 
-## Outputs
+HistGradientBoostingRegressor
 
-After running the notebook, it saves these files in the current working directory:
+A gradient boosting regression algorithm used to capture nonlinear relationships in the dataset.
 
-- `aqi_test_predictions.csv`
-- `aqi_model_metrics.csv`
-- `aqi_next_day_model.joblib`
+Baseline Model
 
-Move generated files into `reports/` or `models/` if you want to keep them in the repository. Large or machine-specific generated files can instead be kept out of Git.
+A persistence baseline is implemented to compare machine learning performance. It assumes the next day's AQI will be equal to the latest observed AQI.
 
-## Key limitations
+Data Splitting Strategy
 
-- Results depend on the coverage and quality of the supplied dataset.
-- The model is trained on a limited time period and may not generalize to other monitoring stations or locations.
-- Missing observations and irregular dates can affect the meaning of a next-observation forecast.
-- Forecast accuracy can change during unusual pollution events or when environmental conditions shift.
-- Correlation and feature importance do not establish causation.
-- AQI categories and health interpretations depend on the applicable AQI standard and location.
+The dataset is divided chronologically:
 
-## Future improvements
+Training: 70%
 
-- Add aligned weather features such as temperature, humidity, wind, and rainfall.
-- Use walk-forward validation across multiple forecast windows.
-- Compare additional regression and time-series models.
-- Tune model hyperparameters using training and validation data only.
-- Test generalization on a different station or a later time period.
-- Add a reproducible data-preparation script and automated tests.
+Validation: 15%
 
-## Author
+Testing: 15%
 
-**Your Name**
+This approach preserves the time-series order and avoids randomly mixing future observations into the training data.
 
-- GitHub: [YOUR-GITHUB-USERNAME](https://github.com/YOUR-GITHUB-USERNAME)
-- LinkedIn: [YOUR-LINKEDIN-PROFILE](https://www.linkedin.com/)
+Model Evaluation
 
-Replace the placeholders above with your own details before publishing.
+The model is evaluated using the following regression metrics:
+
+MAE (Mean Absolute Error): Measures average absolute prediction error.
+
+RMSE (Root Mean Squared Error): Measures prediction error while penalizing larger errors.
+
+R² (R-squared): Measures how well the model explains variation in the target variable.
+
+Model performance is compared against the persistence baseline.
+
+Project Outputs
+
+The notebook generates:
+
+AQI test predictions (aqi_test_predictions.csv)
+
+Model evaluation metrics (aqi_model_metrics.csv)
+
+Trained machine learning model (aqi_next_day_model.joblib)
+
+Key Limitations
+
+Model performance depends on the quality and coverage of historical data.
+
+The model may not generalize to other monitoring stations or locations.
+
+Missing observations and irregular dates can affect forecasting.
+
+Unexpected environmental changes may reduce prediction accuracy.
+
+Feature importance does not establish causation.
+
+Future Improvements
+
+Integrate weather information such as temperature, humidity, wind speed, and rainfall.
+
+Experiment with additional machine learning and time-series models.
+
+Implement walk-forward validation.
+
+Perform hyperparameter optimization.
+
+Evaluate performance using data from different monitoring stations.
+
+Develop an interactive AQI prediction dashboard.
+
+Author
+
+Mehnaz Yeasmin
+
+GitHub: Mehnaz Yeasmin
