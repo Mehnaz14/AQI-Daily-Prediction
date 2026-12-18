@@ -1,104 +1,138 @@
-Daily Air Quality Index (AQI) Prediction
+🌍 Daily Air Quality Index (AQI) Prediction
 
-An end-to-end Data Science and Machine Learning project analyzing daily air quality data from 2019–2023 and forecasting the next day's Overall AQI Value using Python and Machine Learning.
+An End-to-End Data Science & Machine Learning Project
 
-Project Overview
+Analyzing five years of historical air quality data (2019–2023) to understand pollution patterns and predict the next day's Overall AQI Value using Python and Machine Learning.
 
-This project focuses on analyzing historical air quality trends and developing a machine learning model to predict future AQI values.
+📌 Project Overview
 
-The project follows a complete data science workflow:
+Air quality is an important environmental concern that affects everyday life. This project explores historical air quality data and develops a machine learning model to forecast future AQI values.
 
-Load and validate five years of daily AQI observations.
+The project covers the complete data science workflow, from data preparation and exploratory analysis to model training, evaluation, and prediction.
 
-Perform data cleaning and preprocessing.
+🎯 Project Objectives
 
-Conduct Exploratory Data Analysis (EDA).
+Analyze daily air quality trends from 2019 to 2023.
 
-Analyze daily, monthly, and annual AQI trends.
+Explore relationships between AQI and major air pollutants.
 
-Perform feature engineering using lag and rolling-window features.
+Identify daily, monthly, and annual pollution patterns.
 
-Split data chronologically into training, validation, and testing sets.
+Engineer time-based features for forecasting.
 
-Train a HistGradientBoosting regression model.
+Build a machine learning regression model.
 
-Compare model performance against a persistence baseline.
+📂 Dataset Description
 
-Evaluate predictions using MAE, RMSE, and R².
+The dataset contains 1,826 rows and 11 columns, representing five years of daily air quality observations.
 
-Analyze prediction errors and feature importance.
+Feature
 
-Export model predictions, evaluation metrics, and the trained model.
-
-Dataset Description
-
-The dataset contains 1,826 rows and 11 columns, covering five years of daily air quality observations (2019–2023).
-
-Key Features
+Description
 
 Date
 
+Observation date
+
 Overall AQI Value
+
+Overall Air Quality Index
 
 Main Pollutant
 
-Site Name (of Overall AQI)
+Primary pollutant identified
 
-Site ID (of Overall AQI)
+Site Name
 
-Source (of Overall AQI)
+Monitoring site name
+
+Site ID
+
+Monitoring site identifier
+
+Source
+
+Data source
 
 CO
+
+Carbon Monoxide
+
+Ozone
 
 Ozone
 
 PM10
 
-PM25
-
-NO2
-
-The dataset is used to analyze air quality patterns, identify pollutant relationships, and develop a next-day AQI forecasting model.
-
-PM10
+Particulate Matter 10
 
 PM25
 
+Particulate Matter 2.5
+
 NO2
 
-The dataset is used to analyze air quality patterns, identify pollutant relationships, and develop a next-day AQI forecasting model.
+Nitrogen Dioxide
 
-Data Source
-air-quality-index-daily-values-report
+Data Source: air-quality-index-daily-values-report
 
-Exploratory Data Analysis (EDA)
+🛠️ Tools & Technologies
 
-The exploratory analysis focuses on understanding historical air quality patterns through:
+Python – Main programming language
 
-Daily AQI trends.
+Pandas & NumPy – Data manipulation and preprocessing
 
-Monthly average AQI.
+Matplotlib & Seaborn – Data visualization
 
-Annual AQI comparisons.
+Scikit-learn – Machine learning and model evaluation
 
-Pollutant distributions.
+Jupyter Notebook – Development environment
 
-Correlation analysis between pollutants and AQI.
+📊 Exploratory Data Analysis (EDA)
 
-Feature Engineering
+Exploratory Data Analysis was performed to understand historical air quality patterns and pollutant behavior.
 
-The following features are developed to improve forecasting:
+Key analysis includes:
 
-Calendar features (day, month, and day of year).
+Daily AQI trends
 
-Historical AQI lag features.
+Monthly average AQI
 
-Rolling average features.
+Annual AQI comparisons
 
-Rolling standard deviation.
+Pollutant distributions
 
-Current-observation pollutant values.
-Machine Learning Approach
+Correlation analysis between pollutants and AQI
+
+⚙️ Feature Engineering
+
+Time-based and historical features were created to improve forecasting performance.
+
+Feature Type
+
+Description
+
+Calendar Features
+
+Day, month, and day of year
+
+Lag Features
+
+Previous AQI observations
+
+Rolling Features
+
+Historical rolling averages
+
+Rolling Standard Deviation
+
+Variation in historical AQI
+
+Pollutant Features
+
+Available pollutant readings
+
+🤖 Machine Learning Approach
 
 Forecasting Objective
 
@@ -108,51 +142,71 @@ Model Used
 
 HistGradientBoostingRegressor
 
-A gradient boosting regression algorithm used to capture nonlinear relationships in the dataset.
+A gradient boosting regression algorithm designed to capture nonlinear relationships in data.
 
-Baseline Model
+Baseline Comparison
 
-A persistence baseline is implemented to compare machine learning performance. It assumes the next day's AQI will be equal to the latest observed AQI.
+A persistence baseline was implemented for comparison. It assumes that the next day's AQI will be equal to the latest observed AQI.
 
 Data Splitting Strategy
 
-The dataset is divided chronologically:
+To preserve the time-series order, the dataset was divided chronologically:
 
-Training: 70%
+Dataset
 
-Validation: 15%
+Proportion
 
-Testing: 15%
+Training
 
-This approach preserves the time-series order and avoids randomly mixing future observations into the training data.
+70%
 
-Model Evaluation
+Validation
 
-The model is evaluated using the following regression metrics:
+15%
 
-MAE (Mean Absolute Error): Measures average absolute prediction error.
+Testing
 
-RMSE (Root Mean Squared Error): Measures prediction error while penalizing larger errors.
+15%
 
-R² (R-squared): Measures how well the model explains variation in the target variable.
+This approach avoids randomly mixing future observations into the training data.
 
-Model performance is compared against the persistence baseline.
+📈 Model Evaluation
 
-Project Outputs
+The model was evaluated using three standard regression metrics:
 
-The notebook generates:
+MAE – Mean Absolute Error: Measures the average absolute difference between actual and predicted values.
 
-AQI test predictions (aqi_test_predictions.csv)
+RMSE – Root Mean Squared Error: Penalizes larger prediction errors.
 
-Model evaluation metrics (aqi_model_metrics.csv)
+R² – R-squared: Measures how well the model explains variation in the target variable.
 
-Trained machine learning model (aqi_next_day_model.joblib)
+The machine learning model's performance was compared against the persistence baseline.
 
-Key Limitations
+📁 Project Outputs
 
-Model performance depends on the quality and coverage of historical data.
+The notebook generates the following files:
 
-The model may not generalize to other monitoring stations or locations.
+Output File
+
+Description
+
+aqi_test_predictions.csv
+
+Actual and predicted AQI values
+
+aqi_model_metrics.csv
+
+Model evaluation results
+
+aqi_next_day_model.joblib
+
+Trained machine learning model
+
+⚠️ Key Limitations
+
+Model performance depends on historical data quality and coverage.
+
+Predictions may not generalize to other monitoring stations or locations.
 
 Missing observations and irregular dates can affect forecasting.
 
@@ -160,9 +214,9 @@ Unexpected environmental changes may reduce prediction accuracy.
 
 Feature importance does not establish causation.
 
-Future Improvements
+🚀 Future Improvements
 
-Integrate weather information such as temperature, humidity, wind speed, and rainfall.
+Integrate weather data, including temperature, humidity, wind speed, and rainfall.
 
 Experiment with additional machine learning and time-series models.
 
@@ -170,12 +224,15 @@ Implement walk-forward validation.
 
 Perform hyperparameter optimization.
 
-Evaluate performance using data from different monitoring stations.
+Evaluate the model using data from different monitoring stations.
 
 Develop an interactive AQI prediction dashboard.
 
-Author
+👩‍💻 Author
 
 Mehnaz Yeasmin
 
-GitHub: Mehnaz Yeasmin
+GitHub: Visit My GitHub Profile
+
+Compare model performance with a baseline approach.
+
