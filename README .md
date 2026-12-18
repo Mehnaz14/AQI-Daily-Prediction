@@ -168,7 +168,7 @@ The notebook generates the following files:
 
 **Mehnaz Yeasmin**
 
-GitHub: [Visit My GitHub Profile](YOUR_GITHUB_PROFILE_URL)
+GitHub: [Visit My GitHub Profile](https://github.com/Mehnaz14)
 
 ---
 
