@@ -172,12 +172,4 @@ GitHub: [Visit My GitHub Profile](https://github.com/Mehnaz14)
 
 ---
 
-<p align="center">
-  ⭐ If you find this project interesting, consider giving the repository a star!
-</p>
 
-<p align="center">
-  <i>Built as a Data Science and Machine Learning project for exploring and forecasting air quality trends.</i>
-</p>
-
-> **Note:** This project is intended for educational and analytical purposes. Predictions should not be treated as official AQI measurements or public health warnings.
