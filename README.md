@@ -129,19 +129,7 @@ The model was evaluated using three standard regression metrics:
 
 The machine learning model's performance was compared against the persistence baseline.
 
----
-
-## 📁 Project Outputs
-
-The notebook generates the following files:
-
-| Output File | Description |
-|---|---|
-| `aqi_test_predictions.csv` | Actual and predicted AQI values |
-| `aqi_model_metrics.csv` | Model evaluation results |
-| `aqi_next_day_model.joblib` | Trained machine learning model |
-
----
+--
 
 ## ⚠️ Key Limitations
 
